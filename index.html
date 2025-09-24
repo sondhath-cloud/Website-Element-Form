@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pricing Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Website Development Pricing Calculator</h1>
+            <p class="subtitle">Get an instant quote for your custom website. Select your needs and see transparent pricing.</p>
+            <div class="business-info">
+                <p><strong>Sondra Hathaway</strong> | <a href="mailto:webdesign@sondrahathaway.com">webdesign@sondrahathaway.com</a> | <a href="tel:6023807231">(602) 380-7231</a></p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Base Package Section -->
+            <section class="section base-section">
+                <div class="section-content">
+                    <div class="section-main">
+                        <div class="section-header">
+                            <h2>Base Website Package</h2>
+                            <p class="section-description">Every website includes these essential components</p>
+                            <div class="base-price">$2,850</div>
+                        </div>
+                        
+                        <div class="components-pills" id="core-components">
+                            <!-- Core components will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="running-cost" id="base-running-cost">
+                        <div class="cost-label">Base Package</div>
+                        <div class="cost-amount">$2,850</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add-On Features Section -->
+            <section class="section addons-section">
+                <div class="section-content">
+                    <div class="section-main">
+                        <div class="section-header">
+                            <h2>Add-On Features</h2>
+                            <p class="section-description">Enhance your website with these premium features</p>
+                        </div>
+                        
+                        <div class="components-pills" id="extra-components">
+                            <!-- Extra components will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="running-cost" id="addons-running-cost">
+                        <div class="cost-label">Add-Ons</div>
+                        <div class="cost-amount">$0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Promo Code Section -->
+            <section class="section promo-section">
+                <div class="section-header">
+                    <h2>Promo Code</h2>
+                    <p class="section-description">Have a promo code? Enter it here for savings</p>
+                </div>
+                
+                <div class="promo-input">
+                    <input type="text" id="promo-code" placeholder="Enter promo code" maxlength="20">
+                    <button class="btn btn-secondary" id="apply-promo">Apply Code</button>
+                </div>
+                <div class="promo-message" id="promo-message"></div>
+            </section>
+
+            <!-- Quote Summary -->
+            <section class="section quote-section">
+                <div class="quote-summary">
+                    <h3>Your Quote Summary</h3>
+                    <div class="quote-details">
+                        <div class="quote-item">
+                            <span class="label">Base Website Package:</span>
+                            <span class="price" id="base-total">$2,850</span>
+                        </div>
+                        <div class="quote-item">
+                            <span class="label">Add-On Features:</span>
+                            <span class="price" id="addons-total">$0</span>
+                        </div>
+                        <div class="quote-item subtotal">
+                            <span class="label">Subtotal:</span>
+                            <span class="price" id="subtotal-cost">$2,850</span>
+                        </div>
+                        <div class="quote-item discount" id="discount-row" style="display: none;">
+                            <span class="label">Discount:</span>
+                            <span class="price" id="discount-amount">-$0</span>
+                        </div>
+                        <div class="quote-item total">
+                            <span class="label">Total Cost:</span>
+                            <span class="price" id="total-cost">$2,850</span>
+                        </div>
+                        <div class="quote-item deposit">
+                            <span class="label">Deposit Required (50%):</span>
+                            <span class="price" id="deposit-amount">$1,425</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quote-actions">
+                        <button class="btn btn-secondary" id="reset-quote">Reset Quote</button>
+                        <button class="btn btn-secondary" id="save-quote">Save as PDF</button>
+                        <button class="btn btn-secondary" id="share-quote">Share Quote</button>
+                        <button class="btn btn-primary" id="submit-quote">Get My Quote</button>
+                        <button class="btn btn-success" id="pay-deposit">Pay Deposit & Start</button>
+                    </div>
+                    <div class="quote-validity">
+                        <p><strong>Quote Valid for 90 Days</strong> - This pricing is guaranteed for 90 days from today's date.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Quote Submission Modal -->
+    <div class="modal" id="quote-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Submit Your Quote Request</h3>
+            <form id="quote-form">
+                <div class="form-group">
+                    <label for="client-name">Full Name</label>
+                    <input type="text" id="client-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="client-email">Email Address</label>
+                    <input type="email" id="client-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="client-phone">Phone Number</label>
+                    <input type="tel" id="client-phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="project-details">Project Details</label>
+                    <textarea id="project-details" name="details" rows="4" placeholder="Tell us about your business and any specific requirements..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-quote">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Quote Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Secure Deposit Payment</h3>
+            <div class="payment-info">
+                <p>Pay your deposit to begin work immediately with our 10-business-day completion guarantee.</p>
+                <div class="deposit-details">
+                    <div class="deposit-item">
+                        <span>Total Project Cost:</span>
+                        <span id="payment-total">$0</span>
+                    </div>
+                    <div class="deposit-item">
+                        <span>Deposit Amount (50%):</span>
+                        <span id="payment-deposit">$0</span>
+                    </div>
+                    <div class="deposit-item">
+                        <span>Remaining Balance:</span>
+                        <span id="payment-remaining">$0</span>
+                    </div>
+                </div>
+            </div>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="payment-name">Full Name</label>
+                    <input type="text" id="payment-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-email">Email Address</label>
+                    <input type="email" id="payment-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-phone">Phone Number</label>
+                    <input type="tel" id="payment-phone" name="phone" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-payment">Cancel</button>
+                    <button type="submit" class="btn btn-success">Process Payment</button>
+                </div>
+            </form>
+            <div class="guarantee">
+                <p><strong>10-Business-Day Guarantee:</strong> Your website will be completed within 10 business days of deposit payment or your money back.</p>
+                <p><strong>Payment Processing:</strong> Secure payment processing powered by Stripe.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Component Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="detail-title"></h3>
+            <div class="detail-price" id="detail-price"></div>
+            <div class="detail-description" id="detail-description"></div>
+            <div class="detail-features" id="detail-features"></div>
+            <div class="detail-selling-points" id="detail-selling-points"></div>
+            <div class="detail-actions">
+                <button type="button" class="btn btn-secondary" id="close-detail">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip">
+        <div class="tooltip-content" id="tooltip-content"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
